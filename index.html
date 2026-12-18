@@ -1,64 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Green Wallet UI Demo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online Shop – Account Demo</title>
 <style>
-:root{--green:#8cc63e;--deep:#78b932;--blue:#078bc9;--bg:#f5f5f5}
-*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#333}
-.status{height:28px;background:var(--green);color:#fff;padding:5px 6%;font-size:14px;display:flex;justify-content:space-between}
-.brand{height:58px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:bold}
-.brand-left{display:flex;align-items:center;gap:7px;color:#111}.leaf{width:44px;height:28px;border-radius:60% 30% 60% 30%;background:var(--green);border-bottom:7px solid #1388a6;transform:rotate(-12deg)}
-.brand-right{color:#087eb5;font-size:17px;font-weight:bold}
-.hero{background:var(--green);color:#fff;padding:14px 22px 25px;position:relative;overflow:hidden;background-image:repeating-radial-gradient(ellipse at 20% 50%,transparent 0 15px,rgba(255,255,255,.12) 16px 17px)}
-.hello{display:flex;align-items:center;justify-content:space-between;font-size:18px}.hello .person{font-size:30px;margin-right:12px}
-.balance{text-align:center;margin:30px 0 28px}.balance strong{font-size:21px}.amount{font-size:38px;font-weight:bold;letter-spacing:5px;margin-top:35px}
-.subbalances{display:flex;justify-content:space-between;font-size:17px;font-weight:bold}.subbalances span{display:block;margin-top:15px;letter-spacing:2px}
-.demo-tag{position:absolute;right:8px;top:8px;background:#fff;color:#397c12;padding:4px 7px;border-radius:5px;font-size:10px;font-weight:bold}
-.promo{margin:0;background:#ffb83e;color:#fff;text-align:center;font-weight:bold;padding:5px;font-size:14px}
-.banner{margin:16px 4% 12px;border-radius:12px;height:112px;background:linear-gradient(120deg,#06452e,#0a7550);display:flex;align-items:center;justify-content:space-around;color:white;text-align:center;font-weight:bold;font-size:22px}
-.banner small{display:block;font-size:11px;font-weight:normal;margin-top:6px}
-.dots{text-align:center;color:var(--green);letter-spacing:5px;margin:12px}
-.tx{text-align:right;color:#0789c5;font-weight:bold;font-size:17px;padding:14px 22px}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 14px;padding:18px 4% 20px}
-.service{background:#fff;border-radius:14px;min-height:145px;padding:15px 5px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;font-size:16px;line-height:1.4}
-.symbol{height:42px;display:flex;align-items:center;justify-content:center;font-size:29px;color:var(--green);font-weight:bold}
-.scan-wrap{background:#fff;padding:12px 0 24px}
-.scan{display:block;margin:0 auto;width:77%;border:0;border-radius:16px;background:var(--blue);color:white;padding:17px;font-size:21px;font-weight:bold}
-.tabs{position:sticky;bottom:0;background:var(--green);display:flex;justify-content:space-around;color:#fff;padding:12px 0 8px;text-align:center}
-.tab{font-size:12px;opacity:.9}.tab b{display:block;font-size:23px;margin-bottom:4px}
-.note{text-align:center;color:#777;font-size:10px;padding:8px}
-@media(max-width:390px){.services{gap:12px 9px}.service{font-size:13px;min-height:130px}.hero{padding-left:15px;padding-right:15px}.amount{font-size:32px}}
+:root{
+  --green:#8bc53f; --green-dark:#7eb632; --blue:#0789c8;
+  --ink:#3f4449; --muted:#9a9da1; --line:#d9dadd; --page:#f2f3f5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.app{width:100%;max-width:520px;min-height:100vh;margin:auto;background:var(--page);position:relative;padding-bottom:112px}
+.topbar{height:156px;background:var(--green);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding:0 22px 28px;position:relative}
+.topbar h1{font-size:30px;font-weight:600;margin:0}
+.search{position:absolute;right:27px;bottom:30px;width:30px;height:30px;border:3px solid white;border-radius:50%}
+.search:after{content:"";position:absolute;width:13px;height:3px;background:white;right:-10px;bottom:-5px;transform:rotate(48deg);border-radius:3px}
+.content{padding:28px 22px 0}
+.profile{background:white;border-radius:19px;min-height:152px;display:flex;align-items:center;padding:20px 22px;gap:18px;margin-bottom:22px}
+.avatar{width:92px;height:92px;flex:0 0 92px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:white;font-size:47px}
+.profile-info{min-width:0;flex:1}
+.profile-name{font-size:24px;font-weight:600;color:#111;margin-bottom:8px}
+.profile-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:17px;color:#74787d}
+.level{background:#ffbd12;color:white;border-radius:5px;padding:5px 10px;font-weight:bold}
+.qr{font-size:34px;color:var(--green-dark);padding:0 4px}
+.chevron{font-size:30px;color:#85898d}
+.menu{background:white;border-radius:17px;padding:0 30px;overflow:hidden}
+.menu-row{height:80px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:21px;font-size:20px;font-weight:500}
+.menu-row:last-child{border-bottom:0}
+.menu-icon{width:45px;flex:0 0 45px;text-align:center;color:var(--green-dark);font-size:29px;font-weight:600}
+.menu-label{flex:1}
+.menu-right{font-size:16px;color:var(--muted)}
+.row-arrow{font-size:28px;color:#c6c8ca}
+.logout{height:82px;width:100%;border:0;border-radius:18px;background:var(--blue);color:white;font-size:23px;margin-top:36px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;height:104px;background:var(--green);display:flex;justify-content:space-around;align-items:center;color:#eaf5dd;padding-bottom:8px}
+.nav-item{flex:1;text-align:center;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.nav-icon{font-size:29px;line-height:30px}
+.nav-item.active{color:white;font-weight:bold}
+.nav-item.active .nav-icon{transform:translateY(-3px)}
+@media(max-width:380px){
+ .content{padding-left:14px;padding-right:14px}
+ .menu{padding:0 17px}
+ .menu-row{font-size:18px;gap:14px}
+ .profile{padding:16px;gap:12px}
+ .avatar{width:74px;height:74px;flex-basis:74px;font-size:38px}
+ .profile-name{font-size:21px}
+ .profile-meta{font-size:14px}
+}
 </style>
 </head>
 <body>
-<div class="status"><span>7:57 ▣</span><span>◉ ▮ 27%</span></div>
-<div class="brand">
- <div class="brand-left"><div class="leaf"></div><span>Green Wallet</span></div>
- <div class="brand-right">WALLET DEMO</div>
+<div class="app">
+  <header class="topbar">
+    <h1>Account</h1>
+    <span class="search" aria-hidden="true"></span>
+  </header>
+
+  <main class="content">
+    <section class="profile">
+      <div class="avatar">●</div>
+      <div class="profile-info">
+        <div class="profile-name">Your Name</div>
+        <div class="profile-meta"><span class="level">Level 1</span><span>+251 900 000 000</span></div>
+      </div>
+      <div class="qr" aria-hidden="true">▦</div>
+      <div class="chevron">›</div>
+    </section>
+
+    <section class="menu">
+      <div class="menu-row"><span class="menu-icon">♙</span><span class="menu-label">My Profile</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">▣</span><span class="menu-label">My Orders</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">♡</span><span class="menu-label">My Wishlist</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">⌖</span><span class="menu-label">Delivery Address</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">％</span><span class="menu-label">My Coupons</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">▤</span><span class="menu-label">Payment Methods</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">◉</span><span class="menu-label">Notifications</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">?</span><span class="menu-label">Help & Support</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">ⓘ</span><span class="menu-label">About</span><span class="row-arrow">›</span></div>
+      <div class="menu-row"><span class="menu-icon">⚙</span><span class="menu-label">Settings</span><span class="row-arrow">›</span></div>
+    </section>
+
+    <button class="logout" type="button">Logout</button>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="nav-item"><span class="nav-icon">⌂</span><span>Home</span></div>
+    <div class="nav-item"><span class="nav-icon">▤</span><span>Orders</span></div>
+    <div class="nav-item"><span class="nav-icon">▦</span><span>Shop</span></div>
+    <div class="nav-item"><span class="nav-icon">☏</span><span>Messages</span></div>
+    <div class="nav-item active"><span class="nav-icon">♙</span><span>Account</span></div>
+  </nav>
 </div>
-<section class="hero">
- <div class="demo-tag">UNOFFICIAL DEMO</div>
- <div class="hello"><div><span class="person">●</span> Selam, Adonay</div><div>⌕　♧　Eng⌄</div></div>
- <div class="balance"><strong>Balance (ETB)　◉</strong><div class="amount">******</div></div>
- <div class="subbalances"><div>Endekise (ETB) ◉<span>******</span></div><div>Reward (ETB) ◉<span>******</span></div></div>
-</section>
-<div class="promo">ONE APP FOR ALL YOUR NEEDS!</div>
-<div class="banner"><div>Shop digitally<small>Explore services in one place</small></div><div style="font-size:42px">▣</div></div>
-<div class="dots">● ○</div>
-<div class="tx">Transaction Details　❯</div>
-<section class="services">
- <div class="service"><div class="symbol">🌐</div><div>Financial Service with Awash</div></div>
- <div class="service"><div class="symbol">▤</div><div>Pay for Merchant</div></div>
- <div class="service"><div class="symbol">♨</div><div>teleEV Charging</div></div>
- <div class="service"><div class="symbol" style="color:#e51c35">●🟠</div><div>Mastercard</div></div>
- <div class="service"><div class="symbol">🛍</div><div>TOLO Payment</div></div>
- <div class="service"><div class="symbol">Ⓜ</div><div>AA Traffic Penalty Payment</div></div>
- <div class="service"><div class="symbol">Ⓜ</div><div>AATMA Parking Payment</div></div>
- <div class="service"><div class="symbol">⊕</div><div>More</div></div>
-</section>
-<div class="scan-wrap"><button class="scan" onclick="alert('Demo only — QR payments are not connected.')">▣　Scan QR</button></div>
-<div class="tabs"><div class="tab"><b>⌂</b>Home</div><div class="tab"><b>▤</b>Payment</div><div class="tab"><b>▦</b>Apps</div><div class="tab"><b>☏</b>Engage</div><div class="tab"><b>♙</b>Account</div></div>
-<div class="note">Unofficial learning demo. No real money, payments, PINs or OTPs.</div>
-</body></html>
+</body>
+</html>
