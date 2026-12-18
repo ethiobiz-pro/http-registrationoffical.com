@@ -1,1 +1,83 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#00843d">
+<title>Green Wallet UI Demo</title>
+<style>
+:root{--g:#00843d;--g2:#00a651;--dark:#07552f;--bg:#f4f7f5;--muted:#75827a;--line:#e7eee9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17231b}
+.app{max-width:430px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 24px #12321b12;padding-bottom:24px}
+.demo{background:#fff1c9;color:#765600;text-align:center;padding:8px;font-size:10px;font-weight:800;letter-spacing:.35px}
+.hero{background:linear-gradient(145deg,#007b39,#00a34b);color:white;padding:18px 18px 26px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;justify-content:space-between}.logo{font-size:21px;font-weight:900;letter-spacing:.2px}.logo small{display:block;font-size:9px;font-weight:600;opacity:.8;letter-spacing:1.1px;margin-top:3px}
+.topicons{display:flex;gap:10px}.circle{width:36px;height:36px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;background:#ffffff18;font-size:17px}
+.hello{font-size:12px;margin-top:22px;opacity:.9}.username{font-size:19px;font-weight:800;margin-top:4px}
+.wallet{margin-top:18px;background:#ffffff18;border:1px solid #ffffff35;border-radius:17px;padding:16px}
+.wallethead{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.95}
+.balance{font-size:28px;font-weight:900;margin-top:10px}.balance small{font-size:13px;font-weight:600}
+.quick{padding:20px 17px 0}.heading{font-size:15px;font-weight:800;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tile{border:0;background:white;cursor:pointer;text-align:center;padding:0 2px;color:#26352b;font-size:10px;font-weight:700}
+.tile .ico{width:49px;height:49px;margin:0 auto 8px;border-radius:16px;background:#e9f6ed;color:var(--g);display:grid;place-items:center;font-size:22px;box-shadow:0 2px 7px #007b3910}
+.banner{margin:21px 17px 0;background:linear-gradient(110deg,#eaf7ee,#f7fbf8);border:1px solid #dcefe2;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+.bannericon{width:42px;height:42px;border-radius:13px;background:#d7f0df;color:var(--g);display:grid;place-items:center;font-size:22px}
+.banner strong{font-size:13px}.banner p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.activity{margin:20px 17px 0;border:1px solid var(--line);border-radius:16px;padding:15px}
+.acthead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px}.see{color:var(--g);font-size:11px;cursor:pointer}
+.item{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #edf2ee}.item:last-child{border:0;padding-bottom:0}
+.itemico{width:39px;height:39px;background:#eff6f1;border-radius:50%;display:grid;place-items:center;color:var(--g);font-size:17px}
+.info{flex:1}.info b{display:block;font-size:12px}.info small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.val{font-size:12px;font-weight:800}.out{color:#d05b45}.in{color:var(--g)}
+.bottom{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:20px;padding:13px 0 0;color:#7b887f;font-size:10px;font-weight:700}
+.bottom div{text-align:center;cursor:pointer}.bottom b{display:block;font-size:19px;color:var(--g);margin-bottom:4px}
+.note{text-align:center;color:#89958d;font-size:9px;line-height:1.5;padding:15px 22px}
+.modal{display:none;position:fixed;inset:0;background:#061b0dbb;align-items:flex-end;justify-content:center;padding:12px;z-index:5}
+.sheet{width:min(100%,410px);background:white;border-radius:22px;padding:20px}
+.sheet h3{margin:0 0 5px;font-size:18px}.sheet p{font-size:11px;color:var(--muted);margin:0 0 15px}
+label{display:block;font-size:11px;font-weight:700;margin:12px 0 6px}
+input{width:100%;padding:13px;border:1px solid #dce7df;border-radius:11px;font-size:14px}
+.rowbtn{display:flex;gap:9px;margin-top:17px}.btn{flex:1;border:0;border-radius:11px;padding:13px;font-weight:800;cursor:pointer}.cancel{background:#edf3ef;color:#365542}.go{background:var(--g);color:white}
+.msg{display:none;background:#e9f7ed;color:#086b37;border-radius:10px;padding:11px;font-size:11px;margin-top:12px}
+@media(min-width:600px){body{padding:18px 0}.app{border-radius:24px;overflow:hidden}}
+</style>
+</head>
+<body><div class="app">
+<div class="demo">UNOFFICIAL LEARNING DEMO · NO REAL ACCOUNT OR PAYMENT</div>
+<header class="hero">
+ <div class="top"><div class="logo">MY WALLET<small>YOUR WALLET TAGLINE</small></div><div class="topicons"><div class="circle">♧</div><div class="circle">●</div></div></div>
+ <div class="hello">Hello,</div><div class="username">Demo User 👋</div>
+ <div class="wallet"><div class="wallethead"><span>My balance</span><span onclick="toggle()" id="toggle" style="cursor:pointer">◉ Hide</span></div><div class="balance" id="balance">2,450.00 <small>ETB</small></div></div>
+</header>
+<section class="quick"><h2 class="heading">Quick Services</h2><div class="grid">
+<button class="tile" onclick="openBox('Send Money')"><span class="ico">➤</span>Send Money</button>
+<button class="tile" onclick="openBox('Add Money')"><span class="ico">＋</span>Add Money</button>
+<button class="tile" onclick="openBox('Pay Merchant')"><span class="ico">▦</span>Pay Merchant</button>
+<button class="tile" onclick="openBox('Buy Airtime')"><span class="ico">▣</span>Buy Airtime</button>
+<button class="tile" onclick="openBox('Bank Transfer')"><span class="ico">▤</span>Bank Transfer</button>
+<button class="tile" onclick="openBox('Utilities')"><span class="ico">⌂</span>Utilities</button>
+<button class="tile" onclick="openBox('QR Payment')"><span class="ico">▦</span>QR Payment</button>
+<button class="tile" onclick="openBox('More Services')"><span class="ico">•••</span>More</button>
+</div></section>
+<div class="banner"><div class="bannericon">★</div><div><strong>Special offers</strong><p>Your promotional message goes here. Edit this text in index.html.</p></div></div>
+<section class="activity"><div class="acthead"><span>Recent Transactions</span><span class="see" onclick="alert('Sample transaction history only.')">See All</span></div>
+<div class="item"><div class="itemico">↗</div><div class="info"><b>Sample transfer</b><small>Today · 10:24 AM</small></div><div class="val out">− 120.00 ETB</div></div>
+<div class="item"><div class="itemico">↙</div><div class="info"><b>Money received</b><small>Yesterday · 4:10 PM</small></div><div class="val in">+ 500.00 ETB</div></div>
+<div class="item"><div class="itemico">▣</div><div class="info"><b>Sample airtime</b><small>Dec 15 · 8:02 AM</small></div><div class="val out">− 50.00 ETB</div></div>
+</section>
+<nav class="bottom"><div><b>⌂</b>Home</div><div onclick="openBox('Transfers')"><b>⇄</b>Transfer</div><div onclick="openBox('Payments')"><b>▦</b>Payments</div><div onclick="alert('Sample profile')"><b>◉</b>Profile</div></nav>
+<div class="note">Fictional sample interface for learning HTML, CSS and JavaScript. No real payment, wallet, authentication, OTP or banking functions are connected.</div>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeBox()"><div class="sheet">
+<h3 id="title">Demo service</h3><p>Practice preview only. No money will be sent and no information leaves this page.</p>
+<form id="form"><label>Sample recipient / reference</label><input placeholder="Type sample text only">
+<label>Amount (ETB)</label><input type="number" min="1" step=".01" placeholder="0.00" required>
+<div class="rowbtn"><button class="btn cancel" type="button" onclick="closeBox()">Cancel</button><button class="btn go" type="submit">Preview</button></div></form>
+<div class="msg" id="msg">Preview complete. This is only a local demo.</div>
+</div></div>
+<script>
+let hidden=false;function toggle(){hidden=!hidden;document.getElementById('balance').innerHTML=hidden?'•••••• <small>ETB</small>':'2,450.00 <small>ETB</small>';document.getElementById('toggle').textContent=hidden?'◉ Show':'◉ Hide'}
+function openBox(name){document.getElementById('title').textContent=name+' · Demo';document.getElementById('msg').style.display='none';document.getElementById('form').reset();document.getElementById('modal').style.display='flex'}
+function closeBox(){document.getElementById('modal').style.display='none'}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').style.display='block'})
+</script></body></html>
