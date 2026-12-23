@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1b4b">
+<meta name="description" content="Adonay Digital Solutions — professional website, software and app development in Ethiopia.">
+<title>Adonay | Software & Website Development</title>
+<style>
+:root{--navy:#0b1b4b;--navy2:#10265f;--blue:#2164d8;--gold:#ffbd18;--ink:#15254b;--muted:#64718b;--paper:#f5f8ff;--white:#fff;--line:#e2e8f4;--shadow:0 18px 50px rgba(10,29,76,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,"Noto Sans Ethiopic",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(11,27,75,.96);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.09)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:1.12rem;letter-spacing:.2px}.brand-mark{width:43px;height:43px;border-radius:13px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:1.15rem;font-weight:950}.brand small{display:block;color:#c7d4f2;font-size:.68rem;font-weight:500;letter-spacing:.4px}.navlinks{display:flex;align-items:center;gap:23px;font-size:.88rem;color:#e4ebff}.navlinks a:hover{color:var(--gold)}.nav-cta{background:var(--gold);color:var(--navy);padding:10px 17px;border-radius:30px;font-weight:800}
+.menu{display:none;background:none;border:1px solid #52658e;color:#fff;border-radius:10px;padding:8px 11px;font-size:1.2rem}
+.hero{background:radial-gradient(circle at 90% 10%,#1b439e 0,transparent 28%),linear-gradient(130deg,#0b1b4b,#102a68);color:white;position:relative;overflow:hidden;padding:75px 0 88px}.hero:after{content:"";position:absolute;left:-4%;right:-4%;height:32px;bottom:-17px;background:var(--gold);transform:rotate(-1.4deg)}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#ffcf52;text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:800}.eyebrow:before{content:"";width:25px;height:2px;background:var(--gold)}h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.04;margin:17px 0 13px;letter-spacing:-2px}.hero h1 span{color:var(--gold)}.hero-sub{font-size:1.18rem;color:#d8e2ff;max-width:570px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:12px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-gold{background:var(--gold);color:var(--navy)}.btn-outline{border:1px solid #8fa4d4;color:#fff}.hero-note{margin-top:22px;color:#aebfe5;font-size:.85rem}.portrait-wrap{position:relative;max-width:430px;margin:auto}.portrait-frame{padding:10px;border:2px solid rgba(255,189,24,.9);border-radius:30px;transform:rotate(2deg);background:rgba(255,255,255,.08);box-shadow:0 25px 65px rgba(0,0,0,.28)}.portrait{width:100%;height:490px;object-fit:cover;object-position:center 30%;display:block;border-radius:22px;transform:rotate(-2deg)}.photo-tag{position:absolute;left:-22px;bottom:28px;background:#fff;color:var(--navy);padding:13px 18px;border-radius:14px;box-shadow:var(--shadow);font-weight:850}.photo-tag small{display:block;color:var(--muted);font-weight:600;font-size:.72rem}
+section{padding:82px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.kicker{color:#1e5cc6;text-transform:uppercase;letter-spacing:2px;font-weight:850;font-size:.73rem}.section-head h2{font-size:clamp(1.9rem,4vw,2.65rem);margin:8px 0;color:var(--navy);letter-spacing:-.8px}.section-head p{color:var(--muted);margin:0}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 8px 25px rgba(16,38,95,.045);transition:.2s}.service:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c4d5f5}.service-icon{width:49px;height:49px;border-radius:14px;background:#eaf1ff;color:#1c5ac4;display:grid;place-items:center;font-size:1.35rem;margin-bottom:16px}.service h3{margin:0 0 7px;color:var(--navy);font-size:1.08rem}.service p{margin:0;color:var(--muted);font-size:.9rem}
+.about{background:#fff}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}.about-card{background:linear-gradient(145deg,#0b1b4b,#173a89);color:#fff;border-radius:24px;padding:35px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}.about-card strong{font-size:2rem;color:var(--gold)}.about-card span{color:#d5e0fa}.about-copy h2{font-size:2.3rem;color:var(--navy);line-height:1.15;margin:8px 0 15px}.about-copy p{color:var(--muted)}.check-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.check{font-weight:700;font-size:.9rem}.check:before{content:"✓";color:#1c65d7;font-weight:950;margin-right:9px}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}.project .pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#edf3ff;color:#1e5cc6;font-size:.7rem;font-weight:850}.project h3{color:var(--navy);margin:14px 0 6px}.project p{color:var(--muted);font-size:.9rem;margin:0}
+.pricing{background:#eef3fc}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.price-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px}.price-card.featured{border:2px solid var(--blue);box-shadow:var(--shadow)}.price-card h3{margin:0;color:var(--navy)}.price{font-size:2rem;font-weight:900;color:var(--navy);margin:12px 0}.price small{font-size:.75rem;color:var(--muted);font-weight:600}.price-card p{color:var(--muted);font-size:.88rem}.price-card ul{padding-left:19px;color:#52617d;font-size:.87rem}.price-card li{margin:7px 0}.price-note{text-align:center;color:var(--muted);font-size:.83rem;margin-top:22px}
+.policy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.policy{padding:23px;background:#fff;border:1px solid var(--line);border-radius:16px}.policy h3{margin:0 0 7px;color:var(--navy);font-size:1rem}.policy p{margin:0;color:var(--muted);font-size:.87rem}
+.contact{background:linear-gradient(135deg,#0b1b4b,#142f76);color:#fff}.contact .section-head h2{color:#fff}.contact .section-head p{color:#c8d5f1}.contact-box{max-width:800px;margin:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px;text-align:center}.contact-box h3{font-size:1.4rem;margin:0 0 8px}.contact-box p{color:#d0dcf7}.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}.contact-phone{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:950;color:var(--gold);letter-spacing:1px}
+footer{background:#071438;color:#b8c6e5;padding:25px 0;font-size:.82rem}.footer-row{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.footer-brand{font-weight:850;color:#fff}.backtop{color:var(--gold)}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#0b1b4b;padding:18px 4%;flex-direction:column;align-items:flex-start;border-top:1px solid #334675}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero-grid{grid-template-columns:1fr;gap:35px}.hero-copy{text-align:center}.hero-copy .hero-actions{justify-content:center}.hero-copy .hero-sub{margin:auto}.portrait-wrap{max-width:340px}.portrait{height:390px}.services-grid,.projects-grid,.price-grid,.policy-grid{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:25px}}
+@media(max-width:560px){section{padding:62px 0}.services-grid,.projects-grid,.price-grid,.policy-grid{grid-template-columns:1fr}.hero{padding:55px 0 70px}.hero-grid{gap:28px}.hero-sub{font-size:1rem}.portrait-wrap{max-width:290px}.portrait{height:350px}.photo-tag{left:-8px}.check-list{grid-template-columns:1fr}.about-card{min-height:220px;padding:26px}.contact-box{padding:23px 16px}.nav{height:68px}.navlinks{top:68px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#home"><span class="brand-mark">AD</span><span>Adonay<small>Digital Solutions</small></span></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">Home</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#policy">Policy</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="nav-cta" href="#contact">Let's Talk</a>
+  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <div class="eyebrow">Build your business online</div>
+   <h1>Adonay<br><span>Digital Solutions</span></h1>
+   <p class="hero-sub">Website, Software & App Development — practical digital solutions that help businesses grow, connect with customers and work smarter.</p>
+   <div class="hero-actions"><a class="btn btn-gold" href="#contact">Start a Project ↗</a><a class="btn btn-outline" href="#services">Explore Services</a></div>
+   <div class="hero-note">Mekelle / Addis Ababa, Ethiopia · Professional digital services</div>
+  </div>
+  <div class="portrait-wrap">
+   <div class="portrait-frame"><img class="portrait" src="assets/adonay-profile.jpg" alt="Adonay — Software and Website Developer"></div>
+   <div class="photo-tag">Adonay<small>Software Developer</small></div>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="container">
+  <div class="section-head"><div class="kicker">What I do</div><h2>Professional Services</h2><p>Digital products designed around your business goals — from a simple website to a complete online system.</p></div>
+  <div class="services-grid">
+   <article class="service"><div class="service-icon">⌘</div><h3>Software Development</h3><p>Custom software and business management systems built to fit your workflow and requirements.</p></article>
+   <article class="service"><div class="service-icon">▣</div><h3>Website Development</h3><p>Modern, responsive business websites that present your brand professionally on mobile and desktop.</p></article>
+   <article class="service"><div class="service-icon">🛒</div><h3>E-commerce Website</h3><p>Online shops with product catalogues, customer accounts, orders and payment integration options.</p></article>
+   <article class="service"><div class="service-icon">▤</div><h3>Android App Development</h3><p>Useful Android applications and app experiences for your business and customers.</p></article>
+   <article class="service"><div class="service-icon">✈</div><h3>Telegram Bot</h3><p>Automated Telegram bots for customer communication, registration, notifications and workflows.</p></article>
+   <article class="service"><div class="service-icon">◫</div><h3>PWA & Admin Dashboard</h3><p>Installable web apps, admin panels, reports and tools to manage business operations.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="container about-grid">
+  <div class="about-card"><div><div class="kicker" style="color:#ffcf52">Adonay Digital Solutions</div><h2 style="font-size:2rem;line-height:1.15;margin:13px 0">Technology that<br>works for business.</h2></div><div><strong>AD</strong><br><span>Website & Software Development</span></div></div>
+  <div class="about-copy"><div class="kicker">About me</div><h2>Turning business ideas into digital solutions.</h2><p>I develop websites, applications and custom software to help businesses build an online presence, serve customers and manage daily activities more efficiently.</p><p>My focus is on clean design, practical features, responsive experiences and solutions that can grow with your business.</p><div class="check-list"><div class="check">Responsive design</div><div class="check">Business-focused</div><div class="check">Modern technology</div><div class="check">Ongoing support options</div></div></div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Selected work</div><h2>Projects & Solutions</h2><p>A selection of business and digital system projects.</p></div>
+  <div class="projects-grid">
+   <article class="project"><span class="pill">E-commerce</span><h3>CJ Online Shopping</h3><p>Online shopping platform concept with product browsing, customer accounts, orders and checkout features.</p></article>
+   <article class="project"><span class="pill">Restaurant</span><h3>Eliab Bar & Restaurant</h3><p>Restaurant web experience with food menu, room booking and online food-ordering features.</p></article>
+   <article class="project"><span class="pill">Business System</span><h3>EthioBiz Pro</h3><p>Business management solution concept for stock, sales, clients, expenses, staff and reports.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="pricing" id="pricing">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Clear & flexible</div><h2>Service Pricing</h2><p>Starting prices. Final quotation depends on the features, content and integrations required.</p></div>
+  <div class="price-grid">
+   <article class="price-card"><h3>Business Website</h3><div class="price">15,000 <small>ETB / from</small></div><p>For businesses that need a professional online presence.</p><ul><li>Responsive website</li><li>Business information and services</li><li>Contact section</li><li>Basic SEO setup</li></ul></article>
+   <article class="price-card featured"><h3>E-commerce Website</h3><div class="price">25,000 <small>ETB / from</small></div><p>For businesses ready to sell products online.</p><ul><li>Product catalogue</li><li>Cart and order flow</li><li>Customer features</li><li>Payment integration options</li></ul></article>
+   <article class="price-card"><h3>Android App</h3><div class="price">35,000 <small>ETB / from</small></div><p>For a dedicated mobile application.</p><ul><li>App interface</li><li>Core requested features</li><li>Testing and delivery</li><li>Backend quoted as needed</li></ul></article>
+   <article class="price-card"><h3>Telegram Bot</h3><div class="price">10,000 <small>ETB / from</small></div><p>Automation and customer interaction through Telegram.</p><ul><li>Bot setup</li><li>Menu and commands</li><li>Workflow automation</li></ul></article>
+   <article class="price-card"><h3>PWA</h3><div class="price">15,000 <small>ETB / from</small></div><p>An installable web app for supported devices.</p><ul><li>Installable experience</li><li>Responsive interface</li><li>Offline support where suitable</li></ul></article>
+   <article class="price-card"><h3>Admin Dashboard</h3><div class="price">25,000 <small>ETB / from</small></div><p>Manage business information and operations.</p><ul><li>Admin login</li><li>Data management</li><li>Reports and summaries</li></ul></article>
+  </div>
+  <p class="price-note">Prices are indicative starting prices, not a final quote. Domain, hosting, third-party services, advanced integrations and maintenance may be priced separately.</p>
+ </div>
+</section>
+
+<section id="policy">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Working together</div><h2>Service Policy</h2><p>Clear expectations help every project run smoothly.</p></div>
+  <div class="policy-grid">
+   <article class="policy"><h3>1. Project Agreement</h3><p>Features, price, timeline and deliverables are confirmed in writing before development begins.</p></article>
+   <article class="policy"><h3>2. Payment Terms</h3><p>Unless otherwise agreed, 50% is paid in advance and the remaining 50% upon completion before final handover.</p></article>
+   <article class="policy"><h3>3. Changes & Extra Work</h3><p>Work outside the agreed scope, including new features and major revisions, may require an additional quote.</p></article>
+   <article class="policy"><h3>4. Client Responsibilities</h3><p>The client provides accurate business information, text, images, branding and other required materials on time.</p></article>
+   <article class="policy"><h3>5. Delivery & Support</h3><p>Delivery and any included support period are stated in the project agreement. Ongoing maintenance can be arranged separately.</p></article>
+   <article class="policy"><h3>6. Privacy & Security</h3><p>Client information and project access details are handled responsibly and are not intentionally shared with unauthorized parties.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="container">
+  <div class="section-head"><div class="kicker" style="color:#ffcf52">Let's build something</div><h2>Have a project in mind?</h2><p>Contact me to discuss your idea and receive a project quotation.</p></div>
+  <div class="contact-box"><h3>Adonay Digital Solutions</h3><div class="contact-phone">0927 487 505</div><p>WhatsApp · Mekelle / Addis Ababa, Ethiopia</p><div class="contact-actions"><a class="btn btn-gold" href="https://wa.me/251927487505?text=Hello%20Adonay%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp ↗</a><a class="btn btn-outline" href="tel:+251927487505">Call Now</a></div></div>
+ </div>
+</section>
+</main>
+<footer><div class="container footer-row"><div><span class="footer-brand">Adonay Digital Solutions</span><br>Website & Software Development</div><div>© <span id="year"></span> Adonay. All rights reserved.</div><a class="backtop" href="#home">Back to top ↑</a></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'), nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
